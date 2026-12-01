@@ -1,0 +1,9 @@
+{
+  "name": "Imagio Relay Discovery",
+  "description": "Discovery-only stdio MCP wrapper over Imagio Relay's free tools/list. No keys, no payment proxying; paid calls stay on the direct relay.",
+  "maintainers": [{ "name": "Imagio Labs", "email": "support@imagiolabs.com" }],
+  "repository": "https://github.com/andyrzr-bot/imagio-relay",
+  "license": "Apache-2.0",
+  "categories": ["Developer Tools", "Autonomous Agents"],
+  "_status": "LOCAL DRAFT — validate fields against Glama's current submission schema before use"
+}
