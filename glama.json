@@ -5,5 +5,5 @@
   "repository": "https://github.com/andyrzr-bot/imagio-relay",
   "license": "Apache-2.0",
   "categories": ["Developer Tools", "Autonomous Agents"],
-  "_status": "LOCAL DRAFT — validate fields against Glama's current submission schema before use"
+  "documentation": "https://relay.imagiolabs.com/llms.txt"
 }
