@@ -8,7 +8,7 @@ The Glama bot comment on `punkpeye/awesome-mcp-servers#17890` (open since 2026-1
 1. a Glama listing that passes checks, with a **Dockerfile in the submission** that starts and answers MCP introspection, and
 2. a Glama **score badge** in the PR body.
 
-Our `GLAMA_API_KEY` (name only; `E:\IMAGIO - RND\@pi\RELAY-AI\Api-relay.env` line 5) returned **401 unauthorized**. Neither a listing nor a badge exists, so the badge must not be fabricated. The hosted relay may also be listed under `/mcp/connectors` if Glama accepts hosted endpoints.
+A Glama API key is available to the owner (header: `Authorization: Bearer`), but Glama's API is read-only; listing is via the Glama website. Neither a listing nor a badge exists yet, so the badge must not be fabricated. The hosted relay may also be listed under `/mcp/connectors` if Glama accepts hosted endpoints.
 
 ## What is here
 
