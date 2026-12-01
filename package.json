@@ -1,0 +1,8 @@
+{
+  "name": "@imagiolabs/relay-mcp",
+  "version": "0.1.0-draft",
+  "private": true,
+  "type": "module",
+  "description": "Draft discovery-only stdio MCP wrapper for Imagio Relay free tools/list.",
+  "scripts": { "start": "node server.mjs" }
+}
