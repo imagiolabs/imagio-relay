@@ -1,31 +1,46 @@
-# Glama unblock materials — LOCAL DRAFT ONLY
+# Imagio Relay Discovery
 
-Status: **not published, not submitted, no public repo created, no Docker build pushed, no Glama account used.** This directory is preparation for the free route that blocks awesome-list PR #17890.
+A thin, published, open-source MCP wrapper for Imagio Relay. It exposes free discovery over stdio: `initialize`, `ping`, and `tools/list` (fetched from the live hosted relay). Paid `tools/call` is intentionally refused here and points clients to the direct relay at `https://relay.imagiolabs.com/mcp`.
 
-## Why this exists
+- Repository: https://github.com/imagiolabs/imagio-relay (public)
+- License: Apache-2.0 (`LICENSE`)
+- npm package: https://www.npmjs.com/package/@imagiolabs/relay-mcp
+- Hosted relay endpoint: https://relay.imagiolabs.com/mcp
 
-The Glama bot comment on `punkpeye/awesome-mcp-servers#17890` (open since 2026-10-28) requires:
-1. a Glama listing that passes checks, with a **Dockerfile in the submission** that starts and answers MCP introspection, and
-2. a Glama **score badge** in the PR body.
+## Run
 
-A Glama API key is available to the owner (header: `Authorization: Bearer`), but Glama's API is read-only; listing is via the Glama website. Neither a listing nor a badge exists yet, so the badge must not be fabricated. The hosted relay may also be listed under `/mcp/connectors` if Glama accepts hosted endpoints.
-
-## What is here
-
-- `server.mjs` — a newline-delimited JSON-RPC stdio server. `initialize` and `ping` are answered locally; `tools/list` is fetched free from `https://relay.imagiolabs.com/mcp`; `tools/call` is refused with `-32000` and points to the direct relay. It never reads keys, never sends an `X-PAYMENT` header and never handles money.
-- `Dockerfile` — `node:20-alpine`, copies `package.json` and `server.mjs`, `CMD ["node","server.mjs"]`.
-- `package.json` — draft package name `@imagiolabs/relay-mcp`, `private: true`, no dependencies.
-- `glama.json` — draft metadata; **validate against Glama's current schema before use**.
-
-## Local verification (no payment, no network beyond the free relay `tools/list`)
-
-```
-printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
-  '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{}}' | node server.mjs
+```bash
+npm install
+npm start
 ```
 
-Expected: `initialize` returns `protocolVersion: 2025-03-26` and a `serverInfo`; `tools/call` returns error `-32000`. `tools/list` returns the live 146 tools from the relay.
+Or use the published package:
 
-## Gates before anything external
+```bash
+npx -y @imagiolabs/relay-mcp
+```
 
-Founder approval for a public repo and visibility; an authenticated Glama account/browser; validation of the Dockerfile against Glama's actual check; only then edit the **existing** PR #17890 body with the real badge and the 2026-12-02 live count (146). No new PR, no fabricated badge, no spend.
+The server reads newline-delimited JSON-RPC on stdin and writes responses on stdout. `tools/list` proxies the live relay's free discovery list; no credentials, payment headers, wallets or keys are used or stored. `tools/call` is refused with `-32000` because paid execution belongs on the direct x402 relay.
+
+## Docker
+
+`Dockerfile` uses `node:20-alpine`, installs dependencies, and runs `node server.mjs`. It starts and answers MCP introspection without any secrets.
+
+## Verify locally
+
+```bash
+printf '%s\n' \
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
+  '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{}}' | node server.mjs
+```
+
+`initialize` returns an MCP result, `tools/list` returns the live relay tools, and `tools/call` returns error `-32000`.
+
+## Hosted connector
+
+For a hosted MCP endpoint, Glama recommends submitting a **connector** rather than a source server: https://glama.ai/mcp/servers → Connectors → Add Server → Hosted endpoint, using `https://relay.imagiolabs.com/mcp`. No repository is required for a connector. This repository exists for the source-server route and for reproducible local/Docker verification.
+
+## Trust and scope
+
+No tenant credentials, tokens, browser sessions, wallet keys or payment authorizations are handled here. This wrapper performs free discovery only. Terms: https://relay.imagiolabs.com/terms
