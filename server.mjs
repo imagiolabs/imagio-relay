@@ -1,4 +1,5 @@
-// LOCAL DRAFT — thin stdio MCP wrapper for Imagio Relay free discovery.
+#!/usr/bin/env node
+// Thin stdio MCP wrapper for Imagio Relay free discovery.
 // No payment header, no key handling, no wallet, no paid tools/call proxying.
 // Glama bot requirement: a Dockerfile that starts and answers introspection.
 // Stdio transport: newline-delimited JSON-RPC 2.0 on stdin/stdout.
