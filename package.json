@@ -1,8 +1,11 @@
 {
   "name": "@imagiolabs/relay-mcp",
-  "version": "0.1.0-draft",
-  "private": true,
+  "version": "0.1.0",
+  "description": "Discovery-only stdio MCP wrapper for Imagio Relay free tools/list. No keys, no payment proxying.",
   "type": "module",
-  "description": "Draft discovery-only stdio MCP wrapper for Imagio Relay free tools/list.",
-  "scripts": { "start": "node server.mjs" }
+  "bin": { "imagio-relay-mcp": "./server.mjs" },
+  "files": ["server.mjs", "README.md"],
+  "engines": { "node": ">=20" },
+  "license": "Apache-2.0",
+  "repository": { "type": "git", "url": "https://github.com/imagiolabs/imagio-relay.git" }
 }
