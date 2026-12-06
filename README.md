@@ -1,5 +1,7 @@
 # Imagio Relay Discovery
 
+[![imagiolabs/imagio-relay MCP server](https://glama.ai/mcp/servers/imagiolabs/imagio-relay/badges/score.svg)](https://glama.ai/mcp/servers/imagiolabs/imagio-relay)
+
 A thin, published, open-source MCP wrapper for Imagio Relay. It exposes free discovery over stdio: `initialize`, `ping`, and `tools/list` (fetched from the live hosted relay). Paid `tools/call` is intentionally refused here and points clients to the direct relay at `https://relay.imagiolabs.com/mcp`.
 
 - Repository: https://github.com/imagiolabs/imagio-relay (public)
